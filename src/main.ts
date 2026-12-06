@@ -41,10 +41,10 @@ for (const m of MOVES) {
   const b = document.createElement('button');
   b.className = 'move';
   b.dataset.move = m;
-  b.setAttribute('aria-label', `${m} (key ${keyOf[m]})`);
+  b.setAttribute('aria-keyshortcuts', keyOf[m]);
   b.append(gestureIcon(m));
   const label = document.createElement('span');
-  label.innerHTML = `${m}<kbd>${keyOf[m]}</kbd>`;
+  label.innerHTML = `${m}<kbd aria-hidden="true">${keyOf[m]}</kbd>`;
   b.append(label);
   b.addEventListener('click', () => play(m));
   b.addEventListener('pointerenter', () => {
