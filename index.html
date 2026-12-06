@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en" data-theme="lcars">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Rock Paper Scissors Lizard Spock — a bot that learns your patterns</title>
+    <meta name="description" content="Play Rock Paper Scissors Lizard Spock against a bot that learns your habits and shows you how predictable you are — or play a friend online. Free, no sign-up." />
+    <meta name="theme-color" content="#000000" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <meta property="og:title" content="RPSLS — Humans aren't random" />
+    <meta property="og:description" content="A Rock Paper Scissors Lizard Spock bot that reads your patterns, with live statistics on how predictable you are." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://krish2248.github.io/Rock-Paper-Scissors-Lizard-Spock/og.png" />
+    <script>
+      try {
+        var t = JSON.parse(localStorage.getItem('rpsls:theme') || 'null') || 'lcars';
+        document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "VideoGame",
+        "name": "Rock Paper Scissors Lizard Spock",
+        "url": "https://krish2248.github.io/Rock-Paper-Scissors-Lizard-Spock/",
+        "genre": ["Party", "Strategy"],
+        "gamePlatform": "Web browser",
+        "playMode": ["SinglePlayer", "MultiPlayer"],
+        "applicationCategory": "Game",
+        "operatingSystem": "Any",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+        "author": { "@type": "Person", "name": "Krish Soni" }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="app">
+      <main class="stage">
+        <div class="lcars-frame" aria-hidden="true">
+          <span class="lc-elbow lc-top"></span><span class="lc-bar lc-a"></span><span class="lc-bar lc-b"></span><span class="lc-bar lc-c"></span>
+          <span class="lc-elbow lc-bottom"></span><span class="lc-bar lc-d"></span><span class="lc-bar lc-e"></span>
+        </div>
+
+        <nav class="modes" aria-label="Game mode">
+          <button class="mode-tab" data-mode="bot" aria-pressed="true">vs Learning Bot</button>
+          <button class="mode-tab" data-mode="online" aria-pressed="false">Online vs Friend</button>
+          <button class="btn btn-ghost btn-sm" id="rules-btn">Rules</button>
+        </nav>
+
+        <section class="arena" aria-label="Arena">
+          <div class="side side-you">
+            <div class="who"><span class="who-name">You</span><span class="score tabular" id="score-you">0</span></div>
+            <div class="hand-slot" id="hand-you"></div>
+          </div>
+          <div class="versus">
+            <div class="countdown" id="countdown" aria-hidden="true"></div>
+            <span class="vs">VS</span>
+          </div>
+          <div class="side side-opp">
+            <div class="who"><span class="score tabular" id="score-opp">0</span><span class="who-name" id="opp-name">Bot</span></div>
+            <div class="hand-slot" id="hand-opp"></div>
+          </div>
+        </section>
+
+        <p class="verdict" id="verdict" aria-live="polite">Pick a move. Keys: R P S L K</p>
+        <p class="status" id="status" aria-live="polite"></p>
+
+        <div class="moves" id="moves" role="group" aria-label="Choose your move"></div>
+
+        <section class="online card" id="online" hidden aria-label="Online play">
+          <div class="online-row">
+            <label>Match length
+              <select id="bestof"><option value="1">Single round</option><option value="3" selected>Best of 3</option><option value="5">Best of 5</option></select>
+            </label>
+            <button class="btn btn-primary" id="create-room">Create room</button>
+            <button class="btn" id="quick-match" hidden>Quick match</button>
+          </div>
+          <form class="online-row" id="join-form">
+            <label for="room-code">Room code</label>
+            <input id="room-code" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCDE" />
+            <button class="btn" type="submit">Join</button>
+          </form>
+          <div class="room-info" id="room-info" hidden>
+            <p>Room <strong class="room-code tabular" id="room-code-out"></strong> — send this link to a friend:</p>
+            <div class="online-row"><input id="room-link" readonly /><button class="btn btn-sm" id="copy-link">Copy</button></div>
+          </div>
+          <div class="online-row" id="online-actions" hidden>
+            <button class="btn btn-primary" id="rematch">Rematch</button>
+            <button class="btn" id="leave">Leave room</button>
+          </div>
+          <p class="fineprint" id="net-kind"></p>
+        </section>
+
+        <section class="insight card" id="insight" aria-label="How predictable are you">
+          <header class="insight-head">
+            <h2>Humans aren't random</h2>
+            <button class="btn btn-sm" id="insight-toggle" aria-expanded="true">Hide</button>
+          </header>
+          <div class="insight-body" id="insight-body">
+            <p class="prediction" id="prediction">The bot is watching. After a few rounds it will start guessing your next move.</p>
+            <div class="insight-grid">
+              <figure>
+                <figcaption>Predictor accuracy (recent)</figcaption>
+                <canvas id="pred-chart" width="420" height="180" role="img" aria-label="Accuracy of each predictor over time"></canvas>
+                <ul class="legend" id="pred-legend"></ul>
+              </figure>
+              <figure>
+                <figcaption>Your moves vs. a perfectly random player</figcaption>
+                <div class="dist" id="dist"></div>
+                <p class="fineprint" id="chi"></p>
+              </figure>
+            </div>
+            <div class="randomness" id="randomness" hidden></div>
+            <p class="fineprint" id="global-stat" hidden></p>
+          </div>
+        </section>
+
+        <section class="session card">
+          <h2>This session</h2>
+          <dl class="session-stats tabular" id="session-stats"></dl>
+          <ol class="history" id="history" aria-label="Recent rounds"></ol>
+          <button class="btn btn-sm" id="reset-bot">Reset the bot's memory</button>
+        </section>
+      </main>
+
+      <article class="explainer">
+        <h2>How to play Rock Paper Scissors Lizard Spock</h2>
+        <p>Each player picks one of five gestures at the same moment. Every gesture beats two others and loses to the remaining two, so there are no safe picks — 25 possible pairings, 10 ways to win.</p>
+        <ul class="rule-list">
+          <li><b>Scissors</b> cuts Paper and decapitates Lizard</li>
+          <li><b>Paper</b> covers Rock and disproves Spock</li>
+          <li><b>Rock</b> crushes Lizard and crushes Scissors</li>
+          <li><b>Lizard</b> poisons Spock and eats Paper</li>
+          <li><b>Spock</b> smashes Scissors and vaporizes Rock</li>
+        </ul>
+        <h2>How the bot reads you</h2>
+        <p>Against a perfectly random opponent, no strategy can win more than 20% of guesses. People aren't perfectly random: we avoid repeating a move too often, we switch after losing, we have favourites. The bot runs five small predictors at once — your favourite move, what you play after each move, what you play after each pair of moves, whether you "win-stay, lose-shift", and how you react to its last move. It keeps a running score of which predictor has been right lately, trusts the best one, and plays the counter. It also plays randomly about 8% of the time so you can't simply read it back.</p>
+        <p>The panel above shows everything it knows: which predictor is in charge, its accuracy, and a chi-square test of your move mix against uniform. After 30 rounds you get a randomness score. Try to beat it — the honest way to do that is to be genuinely random, which is much harder than it sounds.</p>
+      </article>
+
+      <footer class="foot">
+        <span>Made by <a href="https://github.com/krish2248">Krish Soni</a></span>
+        <a href="https://github.com/krish2248/Rock-Paper-Scissors-Lizard-Spock">Source</a>
+        <a href="https://krish2248.github.io/arcade/">More games</a>
+        <span class="fineprint">Fan-made game; not affiliated with any TV show or studio.</span>
+      </footer>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
