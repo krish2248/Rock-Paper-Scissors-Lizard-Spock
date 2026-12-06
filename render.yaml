@@ -1,0 +1,12 @@
+# One-click deploy of the online server on Render (free web service).
+services:
+  - type: web
+    name: rpsls-server
+    runtime: node
+    rootDir: server
+    buildCommand: npm ci --omit=dev
+    startCommand: node index.js
+    healthCheckPath: /healthz
+    envVars:
+      - key: ALLOWED_ORIGINS
+        value: https://krish2248.github.io

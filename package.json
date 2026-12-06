@@ -1,0 +1,24 @@
+{
+  "name": "rpsls",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "description": "Rock Paper Scissors Lizard Spock with a pattern-learning bot and online play",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:server": "npm --prefix server test"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "peerjs": "^1.5.5",
+    "socket.io-client": "^4.8.4"
+  }
+}
