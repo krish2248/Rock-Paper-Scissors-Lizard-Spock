@@ -15,6 +15,7 @@ Live: https://krish2248.github.io/Rock-Paper-Scissors-Lizard-Spock/ · Part of t
   - Peer-to-peer online mode (PeerJS + SHA-256 commit-reveal) so online play works on static GitHub Pages without any server.
   - Pattern-learning bot + statistics panel; Medium draft in `docs/medium-draft.md`.
   - Shared arcade kit in `src/kit/` (themes, synth sounds, hub bar, cross-game progress in localStorage `arcade:progress`).
+- 2026-12-14: themes changed at Krish's request. Removed Neon and Terminal; added Dark (2048-Dark palette: #0d0d0d bg, white text, jade #4caf70 accent) and made it the default. Offered: Dark, Starship (LCARS), Light, Paper. Kit got `mountHubBar({ hideHubThemes })`; a saved theme that is no longer offered falls back to Dark (also in the index.html first-paint script).
 
 ## Architecture
 - `src/rules.ts` pure rules; `src/bot.ts` predictors + PatternBot; `src/stats.ts` χ², entropy, randomness score.

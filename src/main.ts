@@ -1,6 +1,6 @@
 import './kit/arcade.css';
 import './styles.css';
-import { mountHubBar, initTheme, sfx, tone, noise, toast, store, reportProgress, prefersReducedMotion, ads } from './kit/kit';
+import { mountHubBar, initTheme, setTheme, sfx, tone, noise, toast, store, reportProgress, prefersReducedMotion, ads } from './kit/kit';
 import { MOVES, KEYS, BEATS, type Move, type Outcome, judge, explain } from './rules';
 import { PatternBot, PREDICTORS, type Decision } from './bot';
 import { chiSquareUniform, counts, randomnessReport, fmtP } from './stats';
@@ -9,13 +9,19 @@ import { SERVER_URL, serverSession, peerSession, type OnlineSession, type Online
 import { submitSession, globalStats } from './telemetry';
 
 const GAME = 'rpsls';
-initTheme(GAME, 'lcars');
+// Dark is the default; a saved theme this game no longer offers (Neon, Terminal) falls back to it.
+const THEME_IDS = ['dark', 'lcars', 'light', 'paper'];
+if (!THEME_IDS.includes(initTheme(GAME, 'dark'))) setTheme(GAME, 'dark');
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 
 mountHubBar($('app'), {
   gameId: GAME,
   title: 'RPSLS',
-  extraThemes: [{ id: 'lcars', label: 'Starship (LCARS-style)' }],
+  extraThemes: [
+    { id: 'dark', label: 'Dark' },
+    { id: 'lcars', label: 'Starship (LCARS-style)' },
+  ],
+  hideHubThemes: ['neon', 'terminal'],
 });
 
 // ---------------------------------------------------------------- state
