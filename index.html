@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="en" data-theme="lcars">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Rock Paper Scissors Lizard Spock — a bot that learns your patterns</title>
     <meta name="description" content="Play Rock Paper Scissors Lizard Spock against a bot that learns your habits and shows you how predictable you are — or play a friend online. Free, no sign-up." />
-    <meta name="theme-color" content="#000000" />
+    <meta name="theme-color" content="#0d0d0d" />
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
     <meta property="og:title" content="RPSLS — Humans aren't random" />
     <meta property="og:description" content="A Rock Paper Scissors Lizard Spock bot that reads your patterns, with live statistics on how predictable you are." />
@@ -13,8 +13,8 @@
     <meta property="og:image" content="https://krish2248.github.io/Rock-Paper-Scissors-Lizard-Spock/og.png" />
     <script>
       try {
-        var t = JSON.parse(localStorage.getItem('rpsls:theme') || 'null') || 'lcars';
-        document.documentElement.dataset.theme = t;
+        var t = JSON.parse(localStorage.getItem('rpsls:theme') || 'null');
+        if (['dark', 'lcars', 'light', 'paper'].indexOf(t) >= 0) document.documentElement.dataset.theme = t;
       } catch (e) {}
     </script>
     <script type="application/ld+json">

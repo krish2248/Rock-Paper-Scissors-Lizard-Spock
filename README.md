@@ -13,7 +13,7 @@ RPSLS against a bot that learns your patterns and shows you how predictable you 
   - *Peer-to-peer* (default on the live site): WebRTC via PeerJS, room codes + share links, best of 1/3/5, rematch, 30 s disconnect forfeit. Moves use SHA-256 commit-reveal so nobody can peek.
   - *Server* (`server/`): Socket.IO with per-room state, quick match, server-side reveal only after both chose, rate-limited room creation, `/healthz`. Used when the client is built with `VITE_SERVER_URL`.
 - Hand gestures drawn as SVG that genuinely morph between moves; countdown, reveal shimmer, synthesized sounds (no audio files), global mute.
-- Themes: Starship (LCARS-inspired, original shapes/colours) + the arcade's Neon, Paper, Terminal and Light.
+- Themes: Dark (default; near-black with jade-green accent, as in 2048-Dark), Starship (LCARS-inspired, original shapes/colours), Light and Paper.
 - Keyboard: **R P S L K**, **M** to mute. Respects `prefers-reduced-motion`.
 
 ## Run locally
